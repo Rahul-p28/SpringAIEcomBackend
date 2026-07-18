@@ -104,7 +104,16 @@ public class ProductController {
         return new ResponseEntity(products, HttpStatus.OK);
     }
 
-
+    @PostMapping("/product/generate-image")
+    public ResponseEntity generateImage(@RequestParam String name,@RequestParam String category,@RequestParam String description){
+        try{
+            byte[] aiImage = productService.generateImage(name,category,description);
+            return new ResponseEntity(aiImage, HttpStatus.OK);
+        }
+        catch (Exception e){
+            return new ResponseEntity(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 
 
 }
